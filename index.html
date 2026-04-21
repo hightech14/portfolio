@@ -1,0 +1,1181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Shravanthi A Munikoti — VLSI Engineer | Physical Design · Analog · STA · RTL · Verification</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Mono:wght@300;400;500&family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #080c14;
+    --bg2: #0b1020;
+    --bg3: #0e1428;
+    --surface: #131828;
+    --surface2: #172030;
+    --border: #1e2c48;
+    --border2: #263858;
+    --accent: #6ee7b7;
+    --accent2: #34d399;
+    --accent3: #60a5fa;
+    --accent4: #fbbf24;
+    --accent5: #f472b6;
+    --text: #e2ede8;
+    --text2: #8fa8a0;
+    --text3: #4a6660;
+    --serif: 'DM Serif Display', Georgia, serif;
+    --mono: 'DM Mono', monospace;
+    --sans: 'Instrument Sans', sans-serif;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--sans);
+    overflow-x: hidden;
+    cursor: none;
+  }
+
+  /* Custom cursor */
+  .cursor {
+    width: 10px; height: 10px;
+    background: var(--accent);
+    border-radius: 50%;
+    position: fixed; top: 0; left: 0;
+    pointer-events: none; z-index: 9999;
+    transition: transform 0.1s ease, width 0.15s, height 0.15s;
+    mix-blend-mode: screen;
+  }
+  .cursor-ring {
+    width: 36px; height: 36px;
+    border: 1.5px solid var(--accent);
+    border-radius: 50%;
+    position: fixed; top: 0; left: 0;
+    pointer-events: none; z-index: 9998;
+    transition: transform 0.18s ease, width 0.2s, height 0.2s, opacity 0.2s;
+    opacity: 0.4;
+  }
+  .cursor-trail {
+    width: 5px; height: 5px;
+    background: var(--accent3);
+    border-radius: 50%;
+    position: fixed; top: 0; left: 0;
+    pointer-events: none; z-index: 9997;
+    opacity: 0.45;
+    transition: transform 0.35s ease;
+  }
+
+  /* Noise overlay */
+  body::before {
+    content: '';
+    position: fixed; inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
+    pointer-events: none; z-index: 0; opacity: 0.4;
+  }
+
+  /* ── FADE-IN ── */
+  .fade-in { opacity: 0; transform: translateY(24px); transition: opacity 0.7s ease, transform 0.7s ease; }
+  .fade-in.visible { opacity: 1; transform: translateY(0); }
+  .stagger-1 { transition-delay: 0.1s; }
+  .stagger-2 { transition-delay: 0.2s; }
+  .stagger-3 { transition-delay: 0.3s; }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 20px 48px;
+    background: rgba(8,12,20,0.85);
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid rgba(110,231,183,0.08);
+  }
+  .nav-logo {
+    font-family: var(--serif);
+    font-size: 22px;
+    color: var(--text);
+    letter-spacing: -0.02em;
+  }
+  .nav-logo span { color: var(--accent); }
+  .nav-links { display: flex; gap: 32px; }
+  .nav-links a {
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--text2);
+    text-decoration: none;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--accent); }
+  .nav-cta {
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--accent);
+    border: 1px solid var(--accent);
+    padding: 8px 20px;
+    text-decoration: none;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    transition: all 0.2s;
+  }
+  .nav-cta:hover { background: var(--accent); color: var(--bg); }
+
+  /* ── HERO ── */
+  #hero {
+    min-height: 100vh;
+    display: flex; align-items: center;
+    padding: 120px 48px 80px;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero-grid {
+    position: absolute; inset: 0;
+    background-image:
+      linear-gradient(rgba(110,231,183,0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(110,231,183,0.04) 1px, transparent 1px);
+    background-size: 60px 60px;
+    mask-image: radial-gradient(ellipse 80% 80% at 50% 50%, black, transparent);
+  }
+  .hero-orb {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(80px);
+    pointer-events: none;
+  }
+  .orb1 { width: 500px; height: 500px; background: rgba(110,231,183,0.10); top: -100px; right: -100px; }
+  .orb2 { width: 350px; height: 350px; background: rgba(96,165,250,0.07); bottom: 50px; left: -50px; }
+  .orb3 { width: 200px; height: 200px; background: rgba(251,191,36,0.05); top: 200px; left: 40%; }
+  .hero-content { position: relative; z-index: 2; max-width: 900px; }
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 8px;
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--accent);
+    border: 1px solid rgba(110,231,183,0.3);
+    background: rgba(110,231,183,0.06);
+    padding: 6px 14px;
+    margin-bottom: 36px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+  .hero-badge::before {
+    content: '';
+    width: 6px; height: 6px;
+    background: var(--accent);
+    border-radius: 50%;
+    animation: pulse 2s infinite;
+  }
+  @keyframes pulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.5; transform: scale(0.8); }
+  }
+  .hero-name {
+    font-family: var(--serif);
+    font-size: clamp(52px, 8vw, 92px);
+    line-height: 0.95;
+    letter-spacing: -0.03em;
+    margin-bottom: 16px;
+    color: var(--text);
+  }
+  .hero-name em { color: var(--accent); font-style: italic; }
+  .hero-title {
+    font-family: var(--mono);
+    font-size: clamp(14px, 2vw, 17px);
+    color: var(--text2);
+    margin-bottom: 32px;
+    letter-spacing: 0.04em;
+  }
+  .hero-title span { color: var(--accent4); }
+  .hero-desc {
+    font-size: 17px;
+    color: var(--text2);
+    line-height: 1.75;
+    max-width: 580px;
+    margin-bottom: 48px;
+  }
+  .hero-actions { display: flex; gap: 16px; flex-wrap: wrap; margin-bottom: 64px; }
+  .btn-primary {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: var(--accent);
+    color: var(--bg);
+    padding: 14px 28px;
+    font-family: var(--sans);
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: all 0.2s;
+  }
+  .btn-primary:hover { background: var(--accent2); transform: translateY(-2px); }
+  .btn-outline {
+    display: inline-flex; align-items: center; gap: 8px;
+    border: 1px solid var(--border2);
+    color: var(--text2);
+    padding: 14px 28px;
+    font-family: var(--sans);
+    font-size: 14px;
+    font-weight: 500;
+    text-decoration: none;
+    transition: all 0.2s;
+  }
+  .btn-outline:hover { border-color: var(--accent); color: var(--accent); transform: translateY(-2px); }
+  .hero-stats {
+    display: flex; gap: 48px; flex-wrap: wrap;
+    padding-top: 48px;
+    border-top: 1px solid var(--border);
+  }
+  .stat-item { display: flex; flex-direction: column; gap: 4px; }
+  .stat-num {
+    font-family: var(--serif);
+    font-size: 36px;
+    color: var(--text);
+    line-height: 1;
+  }
+  .stat-num span { color: var(--accent); }
+  .stat-label {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--text3);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  /* ── SECTIONS ── */
+  section { position: relative; z-index: 1; }
+  .section-inner { max-width: 1200px; margin: 0 auto; padding: 100px 48px; }
+  .section-label {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--accent);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    margin-bottom: 16px;
+    display: flex; align-items: center; gap: 12px;
+  }
+  .section-label::after {
+    content: '';
+    flex: 1;
+    max-width: 60px;
+    height: 1px;
+    background: var(--accent);
+    opacity: 0.4;
+  }
+  .section-title {
+    font-family: var(--serif);
+    font-size: clamp(36px, 5vw, 54px);
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    margin-bottom: 16px;
+  }
+  .section-subtitle {
+    font-size: 16px;
+    color: var(--text2);
+    max-width: 560px;
+    line-height: 1.7;
+    margin-bottom: 64px;
+  }
+
+  /* ── ABOUT ── */
+  #about { background: var(--bg2); }
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: start;
+  }
+  .about-text p {
+    font-size: 16px;
+    color: var(--text2);
+    line-height: 1.8;
+    margin-bottom: 20px;
+  }
+  .about-text p strong { color: var(--text); font-weight: 600; }
+  .about-right { display: flex; flex-direction: column; gap: 20px; }
+  .info-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    padding: 24px;
+    transition: border-color 0.2s;
+  }
+  .info-card:hover { border-color: var(--border2); }
+  .info-card-label {
+    font-family: var(--mono);
+    font-size: 10px;
+    color: var(--text3);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+  }
+  .info-card-value {
+    font-size: 15px;
+    color: var(--text);
+    font-weight: 500;
+  }
+  .info-card-value a { color: var(--accent); text-decoration: none; }
+  .info-card-value a:hover { text-decoration: underline; }
+  .interest-tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+  .interest-tag {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--accent);
+    border: 1px solid rgba(110,231,183,0.25);
+    background: rgba(110,231,183,0.05);
+    padding: 4px 10px;
+  }
+
+  /* ── SKILLS ── */
+  #skills { background: var(--bg); }
+  .skills-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2px;
+  }
+  .skill-block {
+    background: var(--surface);
+    padding: 32px;
+    border: 1px solid var(--border);
+    transition: all 0.25s;
+    position: relative;
+    overflow: hidden;
+  }
+  .skill-block::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, var(--accent), var(--accent3));
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.3s ease;
+  }
+  .skill-block:hover::before { transform: scaleX(1); }
+  .skill-block:hover { background: var(--surface2); transform: translateY(-2px); }
+  .skill-icon { font-size: 28px; margin-bottom: 16px; }
+  .skill-name {
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--text);
+    margin-bottom: 12px;
+  }
+  .skill-tags { display: flex; flex-wrap: wrap; gap: 6px; }
+  .skill-tag {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--text3);
+    background: var(--bg3);
+    border: 1px solid var(--border);
+    padding: 3px 8px;
+  }
+
+  /* ── EXPERIENCE ── */
+  #experience { background: var(--bg2); }
+  .exp-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    padding: 40px;
+    position: relative;
+    overflow: hidden;
+    margin-bottom: 24px;
+  }
+  .exp-card::after {
+    content: '';
+    position: absolute;
+    left: 0; top: 0; bottom: 0;
+    width: 3px;
+    background: linear-gradient(to bottom, var(--accent), var(--accent3));
+  }
+  .exp-header {
+    display: flex; justify-content: space-between; align-items: flex-start;
+    margin-bottom: 8px; flex-wrap: wrap; gap: 12px;
+  }
+  .exp-title { font-size: 19px; font-weight: 700; color: var(--text); }
+  .exp-period {
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--accent);
+    background: rgba(110,231,183,0.08);
+    border: 1px solid rgba(110,231,183,0.2);
+    padding: 4px 12px;
+    white-space: nowrap;
+  }
+  .exp-company {
+    font-size: 14px;
+    color: var(--text2);
+    margin-bottom: 6px;
+  }
+  .exp-type {
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--accent3);
+    margin-bottom: 24px;
+  }
+  .exp-points { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+  .exp-points li {
+    font-size: 15px;
+    color: var(--text2);
+    line-height: 1.65;
+    padding-left: 18px;
+    position: relative;
+  }
+  .exp-points li::before {
+    content: '▸';
+    position: absolute; left: 0;
+    color: var(--accent);
+    font-size: 12px;
+    top: 3px;
+  }
+  .exp-points li strong { color: var(--text); }
+  .exp-chips {
+    display: flex; gap: 12px; flex-wrap: wrap;
+    margin-top: 28px;
+    padding-top: 24px;
+    border-top: 1px solid var(--border);
+  }
+  .exp-chip {
+    font-family: var(--mono);
+    font-size: 12px;
+    padding: 6px 14px;
+    border: 1px solid;
+  }
+  .chip-green { color: var(--accent); border-color: rgba(110,231,183,0.3); background: rgba(110,231,183,0.05); }
+  .chip-blue { color: var(--accent5); border-color: rgba(56,189,248,0.3); background: rgba(56,189,248,0.05); }
+  .chip-yellow { color: var(--accent4); border-color: rgba(251,191,36,0.3); background: rgba(251,191,36,0.05); }
+  .chip-pink { color: var(--accent3); border-color: rgba(244,114,182,0.3); background: rgba(244,114,182,0.05); }
+
+  /* ── PROJECTS ── */
+  #projects { background: var(--bg); }
+  .projects-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+  }
+  .project-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    padding: 32px;
+    transition: all 0.25s;
+    position: relative;
+    overflow: hidden;
+    cursor: pointer;
+  }
+  .project-card::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: linear-gradient(135deg, rgba(110,231,183,0.03), transparent);
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+  .project-card:hover { border-color: var(--border2); transform: translateY(-4px); box-shadow: 0 20px 60px rgba(0,0,0,0.4); }
+  .project-card:hover::before { opacity: 1; }
+  .project-card.featured {
+    grid-column: span 2;
+    background: linear-gradient(135deg, var(--surface) 0%, var(--surface2) 100%);
+  }
+  .project-num {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--text3);
+    margin-bottom: 16px;
+    letter-spacing: 0.1em;
+  }
+  .project-title {
+    font-family: var(--serif);
+    font-size: 22px;
+    color: var(--text);
+    margin-bottom: 10px;
+    line-height: 1.25;
+  }
+  .project-card.featured .project-title { font-size: 28px; }
+  .project-desc {
+    font-size: 14px;
+    color: var(--text2);
+    line-height: 1.7;
+    margin-bottom: 20px;
+  }
+  .project-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 20px; }
+  .project-tag {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--accent);
+    background: rgba(110,231,183,0.08);
+    border: 1px solid rgba(110,231,183,0.2);
+    padding: 3px 10px;
+  }
+  .project-highlights { display: flex; flex-direction: column; gap: 6px; margin-bottom: 20px; }
+  .highlight-item {
+    font-size: 13px;
+    color: var(--text2);
+    display: flex; align-items: flex-start; gap: 8px;
+  }
+  .highlight-item::before {
+    content: '✓';
+    color: var(--accent);
+    font-size: 12px;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+
+  /* ── EDUCATION ── */
+  #education { background: var(--bg2); }
+  .edu-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
+  .edu-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    padding: 36px;
+    position: relative;
+    overflow: hidden;
+    transition: all 0.25s;
+  }
+  .edu-card::after {
+    content: '';
+    position: absolute;
+    left: 0; top: 0; bottom: 0;
+    width: 3px;
+    background: linear-gradient(to bottom, var(--accent3), var(--accent));
+  }
+  .edu-card:hover { border-color: var(--border2); transform: translateY(-3px); }
+  .edu-degree {
+    font-size: 17px;
+    font-weight: 700;
+    color: var(--text);
+    margin-bottom: 6px;
+    line-height: 1.3;
+  }
+  .edu-school {
+    font-size: 14px;
+    color: var(--text2);
+    margin-bottom: 6px;
+  }
+  .edu-period {
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--accent);
+    background: rgba(110,231,183,0.08);
+    border: 1px solid rgba(110,231,183,0.2);
+    padding: 3px 10px;
+    display: inline-block;
+    margin-bottom: 12px;
+  }
+  .edu-detail {
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--accent3);
+  }
+
+  /* ── CONTACT ── */
+  #contact {
+    background: var(--bg);
+    text-align: center;
+  }
+  .contact-inner { max-width: 640px; margin: 0 auto; padding: 100px 48px; }
+  .contact-title {
+    font-family: var(--serif);
+    font-size: clamp(40px, 6vw, 64px);
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+    margin-bottom: 20px;
+  }
+  .contact-subtitle {
+    font-size: 16px;
+    color: var(--text2);
+    line-height: 1.75;
+    margin-bottom: 48px;
+  }
+  .contact-links { display: flex; flex-direction: column; gap: 12px; }
+  .contact-link {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 20px 28px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    text-decoration: none;
+    transition: all 0.2s;
+  }
+  .contact-link:hover { border-color: var(--accent); transform: translateX(4px); }
+  .contact-link-label {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--text3);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    margin-bottom: 4px;
+  }
+  .contact-link-val { font-size: 15px; font-weight: 600; color: var(--text); }
+  .contact-link-arrow { font-size: 20px; color: var(--accent); }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--bg2);
+    border-top: 1px solid var(--border);
+    padding: 28px 48px;
+    display: flex; justify-content: space-between; align-items: center;
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--text3);
+  }
+  footer span { color: var(--accent); }
+  .footer-links { display: flex; gap: 24px; }
+  .footer-links a { color: var(--text3); text-decoration: none; transition: color 0.2s; }
+  .footer-links a:hover { color: var(--accent); }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 768px) {
+    nav { padding: 16px 24px; }
+    .nav-links { display: none; }
+    #hero { padding: 100px 24px 60px; }
+    .section-inner { padding: 64px 24px; }
+    .about-grid { grid-template-columns: 1fr; gap: 40px; }
+    .skills-grid { grid-template-columns: repeat(2, 1fr); }
+    .projects-grid { grid-template-columns: 1fr; }
+    .project-card.featured { grid-column: span 1; }
+    .edu-grid { grid-template-columns: 1fr; }
+    .hero-stats { gap: 28px; }
+    footer { flex-direction: column; gap: 16px; text-align: center; }
+  }
+</style>
+</head>
+<body>
+
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+<div class="cursor-trail" id="cursorTrail"></div>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">S<span>.</span>Munikoti</div>
+  <div class="nav-links">
+    <a href="#about">About</a>
+    <a href="#skills">Skills</a>
+    <a href="#experience">Experience</a>
+    <a href="#projects">Projects</a>
+    <a href="#education">Education</a>
+    <a href="#contact">Contact</a>
+  </div>
+  <a href="mailto:shravanthiamunikoti@gmail.com" class="nav-cta">Hire Me</a>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-grid"></div>
+  <div class="hero-orb orb1"></div>
+  <div class="hero-orb orb2"></div>
+  <div class="hero-orb orb3"></div>
+  <div class="hero-content">
+    <div class="hero-badge fade-in">Available for Opportunities</div>
+    <h1 class="hero-name fade-in stagger-1">
+      Shravanthi<br><em>A Munikoti</em>
+    </h1>
+    <div class="hero-title fade-in stagger-2">
+      VLSI Engineer · <span>RTL · Physical Design · STA · Analog · FPGA · Verification</span>
+    </div>
+    <p class="hero-desc fade-in stagger-3">
+      M.Tech student in VLSI System Design with expertise spanning the <strong>full silicon stack</strong> — from RTL design and physical implementation to analog layout, static timing analysis, and FPGA prototyping. I bring a unique analytical lens sharpened through semiconductor patent engineering.
+    </p>
+    <div class="hero-actions fade-in">
+      <a href="mailto:shravanthiamunikoti@gmail.com" class="btn-primary">Get In Touch →</a>
+      <a href="https://www.linkedin.com/in/shravanthi-a-munikoti-84b0821a9" target="_blank" class="btn-outline">↗ LinkedIn</a>
+    </div>
+    <div class="hero-stats fade-in">
+      <div class="stat-item">
+        <div class="stat-num">8<span>.7</span></div>
+        <div class="stat-label">BE CGPA</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">1<span>yr+</span></div>
+        <div class="stat-label">Industry Exp.</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">6<span>+</span></div>
+        <div class="stat-label">VLSI Projects</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">100<span>%</span></div>
+        <div class="stat-label">Coverage Goals</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="section-inner">
+    <div class="section-label fade-in">01 / About</div>
+    <h2 class="section-title fade-in">The Engineer<br>Behind the Chip</h2>
+    <div class="about-grid">
+      <div class="about-text fade-in">
+        <p>
+          I'm a <strong>VLSI System Design M.Tech student</strong> at BMS Institute of Technology & Management, with a strong foundation in electronics engineering (CGPA 8.7) from Sir M Visvesvaraya Institute of Technology.
+        </p>
+        <p>
+          My professional journey as a <strong>Patent Engineer at IP Horizons</strong> gave me an unusual superpower — the ability to deeply analyze semiconductor innovations, reverse-engineer complex circuit architectures, and stay ahead of evolving hardware standards. I now channel that analytical rigor into hands-on VLSI engineering.
+        </p>
+        <p>
+          I work across the <strong>full VLSI design flow</strong>: <strong>RTL Design</strong> in Verilog & SystemVerilog, <strong>Physical Design</strong> (floorplanning, placement, routing, DRC/LVS sign-off), <strong>Static Timing Analysis (STA)</strong> with PrimeTime, <strong>Analog & Custom Design</strong> using Synopsys Custom Compiler and Cadence Virtuoso, and <strong>FPGA prototyping</strong> on Xilinx platforms. I also build <strong>UVM-based functional verification</strong> environments for complex SoC IP blocks.
+        </p>
+        <p>
+          Whether it's a <strong>Design Engineer</strong>, <strong>Physical Design Engineer</strong>, <strong>STA Engineer</strong>, <strong>Analog Layout Engineer</strong>, or <strong>Verification / DV Engineer</strong> role — I'm equipped to contribute at every layer of silicon development.
+        </p>
+        <p>
+          Beyond the lab, I'm a state-level throwball player, swimmer, and passionate about drawing & painting — proof that precision and creativity go hand in hand.
+        </p>
+      </div>
+      <div class="about-right fade-in stagger-1">
+        <div class="info-card">
+          <div class="info-card-label">Location</div>
+          <div class="info-card-value">Bengaluru, India</div>
+        </div>
+        <div class="info-card">
+          <div class="info-card-label">Email</div>
+          <div class="info-card-value"><a href="mailto:shravanthiamunikoti@gmail.com">shravanthiamunikoti@gmail.com</a></div>
+        </div>
+        <div class="info-card">
+          <div class="info-card-label">Phone</div>
+          <div class="info-card-value">+91 9343453008</div>
+        </div>
+        <div class="info-card">
+          <div class="info-card-label">LinkedIn</div>
+          <div class="info-card-value"><a href="https://www.linkedin.com/in/shravanthi-a-munikoti-84b0821a9" target="_blank">linkedin.com/in/shravanthi-a-munikoti</a></div>
+        </div>
+        <div class="info-card">
+          <div class="info-card-label">Target VLSI Roles</div>
+          <div class="interest-tags">
+            <span class="interest-tag">🔩 Physical Design Engineer</span>
+            <span class="interest-tag">⏱️ STA Engineer</span>
+            <span class="interest-tag">⚡ Analog Layout Engineer</span>
+            <span class="interest-tag">🖥️ FPGA Design Engineer</span>
+            <span class="interest-tag">🔬 Design Verification (DV)</span>
+            <span class="interest-tag">💻 RTL Design Engineer</span>
+          </div>
+        </div>
+        <div class="info-card">
+        <div class="info-card">
+          <div class="info-card-label">Interests & Activities</div>
+          <div class="interest-tags">
+            <span class="interest-tag">🏐 Throwball (State Level)</span>
+            <span class="interest-tag">🏊 Swimming</span>
+            <span class="interest-tag">🎨 Drawing & Painting</span>
+            <span class="interest-tag">🏆 VTU Best Project Nominee</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="section-inner">
+    <div class="section-label fade-in">02 / Skills</div>
+    <h2 class="section-title fade-in">Technical Toolkit</h2>
+    <p class="section-subtitle fade-in">From RTL to GDSII — tools and methodologies across the complete ASIC/FPGA design, physical implementation, analog, and verification flow.</p>
+    <div class="skills-grid">
+      <div class="skill-block fade-in">
+        <div class="skill-icon">💻</div>
+        <div class="skill-name">Hardware Languages</div>
+        <div class="skill-tags">
+          <span class="skill-tag">Verilog</span>
+          <span class="skill-tag">SystemVerilog</span>
+          <span class="skill-tag">VHDL (basics)</span>
+          <span class="skill-tag">C</span>
+          <span class="skill-tag">Java</span>
+        </div>
+      </div>
+      <div class="skill-block fade-in stagger-1">
+        <div class="skill-icon">🔬</div>
+        <div class="skill-name">Verification & DV</div>
+        <div class="skill-tags">
+          <span class="skill-tag">UVM</span>
+          <span class="skill-tag">Functional Verification</span>
+          <span class="skill-tag">RTL Design</span>
+          <span class="skill-tag">Constrained-Random</span>
+          <span class="skill-tag">Assertion-Based (SVA)</span>
+          <span class="skill-tag">Code Coverage</span>
+        </div>
+      </div>
+      <div class="skill-block fade-in stagger-2">
+        <div class="skill-icon">🔩</div>
+        <div class="skill-name">Physical Design</div>
+        <div class="skill-tags">
+          <span class="skill-tag">Floorplanning</span>
+          <span class="skill-tag">Placement & Routing</span>
+          <span class="skill-tag">DRC / LVS Sign-off</span>
+          <span class="skill-tag">RC Extraction</span>
+          <span class="skill-tag">GDSII Flow</span>
+          <span class="skill-tag">Layout (Custom Compiler)</span>
+        </div>
+      </div>
+      <div class="skill-block fade-in">
+        <div class="skill-icon">⏱️</div>
+        <div class="skill-name">Static Timing Analysis (STA)</div>
+        <div class="skill-tags">
+          <span class="skill-tag">PrimeTime (PT)</span>
+          <span class="skill-tag">Setup / Hold Analysis</span>
+          <span class="skill-tag">Timing Closure</span>
+          <span class="skill-tag">SDC Constraints</span>
+          <span class="skill-tag">Critical Path Opt.</span>
+        </div>
+      </div>
+      <div class="skill-block fade-in stagger-1">
+        <div class="skill-icon">⚡</div>
+        <div class="skill-name">Analog & Custom Design</div>
+        <div class="skill-tags">
+          <span class="skill-tag">CMOS Transistor Design</span>
+          <span class="skill-tag">Schematic Capture</span>
+          <span class="skill-tag">Cadence Virtuoso</span>
+          <span class="skill-tag">Synopsys Custom Compiler</span>
+          <span class="skill-tag">Post-Layout Simulation</span>
+          <span class="skill-tag">Parasitic Extraction</span>
+        </div>
+      </div>
+      <div class="skill-block fade-in stagger-2">
+        <div class="skill-icon">🖥️</div>
+        <div class="skill-name">FPGA Design</div>
+        <div class="skill-tags">
+          <span class="skill-tag">Xilinx Vivado / ISE</span>
+          <span class="skill-tag">Nexys A7 FPGA</span>
+          <span class="skill-tag">FPGA Prototyping</span>
+          <span class="skill-tag">Timing Closure on FPGA</span>
+          <span class="skill-tag">Hardware Deployment</span>
+        </div>
+      </div>
+      <div class="skill-block fade-in">
+        <div class="skill-icon">📡</div>
+        <div class="skill-name">Protocols & SoC</div>
+        <div class="skill-tags">
+          <span class="skill-tag">AXI4-Stream</span>
+          <span class="skill-tag">AHB / APB</span>
+          <span class="skill-tag">SoC Architecture</span>
+          <span class="skill-tag">Bus Interconnects</span>
+        </div>
+      </div>
+      <div class="skill-block fade-in stagger-1">
+        <div class="skill-icon">🛠️</div>
+        <div class="skill-name">EDA Tools</div>
+        <div class="skill-tags">
+          <span class="skill-tag">Synopsys Design Compiler</span>
+          <span class="skill-tag">PrimeTime (STA)</span>
+          <span class="skill-tag">Synopsys Custom Compiler</span>
+          <span class="skill-tag">Cadence Virtuoso</span>
+          <span class="skill-tag">Xilinx Vivado</span>
+          <span class="skill-tag">MATLAB / NS2</span>
+        </div>
+      </div>
+      <div class="skill-block fade-in stagger-2">
+        <div class="skill-icon">📑</div>
+        <div class="skill-name">Domain Knowledge</div>
+        <div class="skill-tags">
+          <span class="skill-tag">Patent Analysis</span>
+          <span class="skill-tag">IEEE Research</span>
+          <span class="skill-tag">WIPO / USPTO</span>
+          <span class="skill-tag">Semiconductor IP</span>
+          <span class="skill-tag">Claim Charting</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="section-inner">
+    <div class="section-label fade-in">03 / Experience</div>
+    <h2 class="section-title fade-in">Where I've Worked</h2>
+    <p class="section-subtitle fade-in">From semiconductor patent engineering to ASIC design training — building expertise at every stage.</p>
+
+    <!-- IP Horizons -->
+    <div class="exp-card fade-in">
+      <div class="exp-header">
+        <div class="exp-title">Patent Engineer</div>
+        <div class="exp-period">Feb 2024 – Sept 2025</div>
+      </div>
+      <div class="exp-company">IP Horizons</div>
+      <div class="exp-type">Semiconductor & Electrical (EV) Hardware IP</div>
+      <ul class="exp-points">
+        <li><strong>Technical Architecture Analysis:</strong> Conducted deep-dive evaluations of semiconductor and electrical hardware designs to identify core innovations and patentability.</li>
+        <li><strong>Complex System Reverse Engineering:</strong> Analyzed intricate circuit claims and hardware specifications to develop detailed <strong>Claim Charts</strong> for advanced technology sectors.</li>
+        <li><strong>Prior Art Research:</strong> Leveraged IEEE, WIPO, and USPTO databases to research cutting-edge hardware developments and maintain awareness of evolving industry standards.</li>
+        <li>Managed regulatory filings including Foreign Filing License (Form-25) requests for overseas patent protection.</li>
+      </ul>
+      <div class="exp-chips">
+        <span class="exp-chip chip-green">Semiconductor IP</span>
+        <span class="exp-chip chip-blue">IEEE / USPTO Research</span>
+        <span class="exp-chip chip-yellow">Claim Charting</span>
+      </div>
+    </div>
+
+    <!-- Maven Silicon -->
+    <div class="exp-card fade-in stagger-1">
+      <div class="exp-header">
+        <div class="exp-title">Trainee Engineer</div>
+        <div class="exp-period">Dec 2022 – Dec 2023</div>
+      </div>
+      <div class="exp-company">Maven Silicon Pvt. Ltd.</div>
+      <div class="exp-type">ASIC Design Flow Training — RTL, Functional Verification & SoC Architecture</div>
+      <ul class="exp-points">
+        <li>Completed <strong>12 months</strong> of industry-aligned training covering the complete ASIC Design Flow: RTL design, functional verification, and SoC architecture.</li>
+        <li>Developed expertise in <strong>SystemVerilog and UVM</strong> to build scalable, reusable verification environments for complex digital blocks.</li>
+        <li>Executed <strong>constrained-random testing</strong> and assertion-based verification to achieve <strong>100% functional and code coverage</strong> on assigned projects.</li>
+        <li>Designed and verified a <strong>1x3 Router</strong> in Verilog HDL — validated arbitration logic and FIFO buffers under various traffic scenarios.</li>
+        <li>Built a comprehensive UVM environment for <strong>AHB to APB Bridge</strong> verification — achieved 100% functional coverage with constrained-random test cases.</li>
+      </ul>
+      <div class="exp-chips">
+        <span class="exp-chip chip-green">UVM Verification</span>
+        <span class="exp-chip chip-blue">SystemVerilog</span>
+        <span class="exp-chip chip-yellow">100% Coverage</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="section-inner">
+    <div class="section-label fade-in">04 / Projects</div>
+    <h2 class="section-title fade-in">What I've Built</h2>
+    <p class="section-subtitle fade-in">Hardware designs and verification environments spanning FPGAs, SoC protocols, memory, and arithmetic units.</p>
+    <div class="projects-grid">
+
+      <!-- Featured: FIFO -->
+      <div class="project-card featured fade-in">
+        <div class="project-num">01 · FEATURED</div>
+        <div class="project-title">FIFO with AXI4-Stream Interface</div>
+        <div class="project-desc">
+          Designed and implemented a synchronous/asynchronous FIFO buffer in Verilog, deployed on a Nexys A7 DDR4 FPGA board. Integrated AXI4-Stream protocol signals (TREADY, TVALID) for standardized high-bandwidth SoC communication. Achieved timing closure at 100 MHz with zero setup/hold violations.
+        </div>
+        <div class="project-highlights">
+          <div class="highlight-item">Synchronous & asynchronous FIFO implemented and validated on FPGA hardware</div>
+          <div class="highlight-item">AXI4-Stream (TREADY, TVALID) integration for SoC-standard communication</div>
+          <div class="highlight-item">Timing closure at 100 MHz — all STA requirements met with zero violations</div>
+          <div class="highlight-item">Layered testbench validating "Full" and "Empty" corner cases for zero data loss</div>
+        </div>
+        <div class="project-tags">
+          <span class="project-tag">Verilog</span>
+          <span class="project-tag">AXI4-Stream</span>
+          <span class="project-tag">FPGA (Nexys A7)</span>
+          <span class="project-tag">STA</span>
+          <span class="project-tag">Xilinx Vivado</span>
+        </div>
+      </div>
+
+      <!-- CLA Adder -->
+      <div class="project-card fade-in">
+        <div class="project-num">02</div>
+        <div class="project-title">32-Bit Pipelined Carry Look Ahead Adder</div>
+        <div class="project-desc">
+          High-performance 32-bit CLA architecture using Majority Logic gates with pipelining to maximize throughput and reduce critical path delay for arithmetic units.
+        </div>
+        <div class="project-highlights">
+          <div class="highlight-item">Majority Logic gates for optimized computational efficiency</div>
+          <div class="highlight-item">Pipelining to enhance throughput & minimize critical path delay</div>
+          <div class="highlight-item">Rigorous timing analyses to verify performance gains</div>
+        </div>
+        <div class="project-tags">
+          <span class="project-tag">Verilog</span>
+          <span class="project-tag">Pipelining</span>
+          <span class="project-tag">Timing Analysis</span>
+        </div>
+      </div>
+
+      <!-- SRAM -->
+      <div class="project-card fade-in stagger-1">
+        <div class="project-num">03</div>
+        <div class="project-title">6T SRAM Memory Design</div>
+        <div class="project-desc">
+          Full custom design of a 6T SRAM cell from schematic to physical layout in Synopsys Custom Compiler. Post-layout simulations verified propagation delay and power consumption against spec.
+        </div>
+        <div class="project-highlights">
+          <div class="highlight-item">Schematic to physical layout with optimized cell area & symmetry</div>
+          <div class="highlight-item">Parasitic extraction and post-layout simulation</div>
+          <div class="highlight-item">Propagation delay & power verified against target specs</div>
+        </div>
+        <div class="project-tags">
+          <span class="project-tag">Synopsys Custom Compiler</span>
+          <span class="project-tag">Layout</span>
+          <span class="project-tag">Parasitic Extraction</span>
+        </div>
+      </div>
+
+      <!-- Parity Generator -->
+      <div class="project-card fade-in">
+        <div class="project-num">04 · PHYSICAL DESIGN SPRINT</div>
+        <div class="project-title">4-Bit Parity Generator & Checker — End-to-End Full-Custom Design</div>
+        <div class="project-desc">
+          Completed an intensive <strong>8-hour VLSI Design Sprint</strong> executing a complete Silicon-to-Verification flow for a 4-bit Parity Generator and Checker using the <strong>Synopsys Custom Compiler suite</strong>. Associated with BMS Institute of Technology and Management.
+        </div>
+        <div class="project-highlights">
+          <div class="highlight-item"><strong>Bottom-Up Library Development:</strong> Designed and characterized fundamental cells (XOR gates, Inverters) from scratch — schematic capture, manual transistor sizing, and custom layout for each foundational block.</div>
+          <div class="highlight-item"><strong>System-Level Integration:</strong> Leveraged the custom-built cell library to architect the 4-bit parity logic with optimized signal paths for error detection.</div>
+          <div class="highlight-item"><strong>Physical Verification Sign-off:</strong> Achieved DRC-clean status and passed LVS (Layout vs. Schematic), guaranteeing 100% structural equivalence between physical layout and intended logic.</div>
+          <div class="highlight-item"><strong>Post-Layout Characterization:</strong> Performed RC Extraction and post-layout simulations to validate timing and signal integrity, accounting for parasitic effects in nanometer-scale interconnects.</div>
+          <div class="highlight-item"><strong>High-Pressure Delivery:</strong> Managed the entire design cycle — from schematic entry to GDSII-ready verification — within a strict 8-hour deadline.</div>
+        </div>
+        <div class="project-tags">
+          <span class="project-tag">Full-Custom Design</span>
+          <span class="project-tag">Synopsys Custom Compiler</span>
+          <span class="project-tag">Physical Design</span>
+          <span class="project-tag">DRC / LVS</span>
+          <span class="project-tag">RC Extraction</span>
+          <span class="project-tag">CMOS Layout</span>
+          <span class="project-tag">Post-Layout Sim</span>
+          <span class="project-tag">GDSII Flow</span>
+        </div>
+      </div>
+
+      <!-- Router -->
+      <div class="project-card fade-in">
+        <div class="project-num">05</div>
+        <div class="project-title">1x3 Router — RTL Design & Verification</div>
+        <div class="project-desc">
+          Designed a 1x3 Router in Verilog HDL to route data packets from a single input to three output channels. Built a complete verification suite to validate arbitration logic and internal FIFO buffers.
+        </div>
+        <div class="project-highlights">
+          <div class="highlight-item">Efficient packet routing with correct destination-based arbitration</div>
+          <div class="highlight-item">Verification suite for FIFO buffers and control logic</div>
+          <div class="highlight-item">Simulation across various traffic scenarios without data collision</div>
+        </div>
+        <div class="project-tags">
+          <span class="project-tag">Verilog HDL</span>
+          <span class="project-tag">RTL Design</span>
+          <span class="project-tag">Functional Verification</span>
+        </div>
+      </div>
+
+      <!-- AHB-APB -->
+      <div class="project-card fade-in stagger-1">
+        <div class="project-num">06</div>
+        <div class="project-title">AHB to APB Bridge Verification</div>
+        <div class="project-desc">
+          Architected a comprehensive UVM-based verification environment to validate protocol conversion and data integrity between high-performance AHB and low-power APB buses.
+        </div>
+        <div class="project-highlights">
+          <div class="highlight-item">Full UVM environment: agent, monitor, scoreboard, coverage collector</div>
+          <div class="highlight-item">Constrained-random test cases with varying burst sizes and wait states</div>
+          <div class="highlight-item">100% functional coverage and protocol compliance achieved</div>
+        </div>
+        <div class="project-tags">
+          <span class="project-tag">SystemVerilog</span>
+          <span class="project-tag">UVM</span>
+          <span class="project-tag">AHB/APB</span>
+          <span class="project-tag">Constrained-Random</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- EDUCATION -->
+<section id="education">
+  <div class="section-inner">
+    <div class="section-label fade-in">05 / Education</div>
+    <h2 class="section-title fade-in">Academic Background</h2>
+    <p class="section-subtitle fade-in">Grounded in electronics engineering, specializing in VLSI system design.</p>
+    <div class="edu-grid">
+      <div class="edu-card fade-in">
+        <div class="edu-period">2025 – 2027 (Expected)</div>
+        <div class="edu-degree">Master of Technology in VLSI System Design</div>
+        <div class="edu-school">BMS Institute of Technology & Management</div>
+        <div class="edu-detail">Specialization: RTL Design, Physical Design, Verification, Analog Design, SoC Architecture</div>
+        <div class="edu-detail" style="margin-top:6px; color: var(--accent);">Semester 1 SGPA: 10.0 / 10.0 ✦</div>
+      </div>
+      <div class="edu-card fade-in stagger-1">
+        <div class="edu-period">2018 – 2022</div>
+        <div class="edu-degree">Bachelor of Engineering in Electronics & Communication</div>
+        <div class="edu-school">Sir M Visvesvaraya Institute of Technology</div>
+        <div class="edu-detail">CGPA: 8.7 · Major project nominated for VTU Best Project Award</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="contact-inner">
+    <div class="section-label fade-in" style="justify-content:center">06 / Contact</div>
+    <h2 class="contact-title fade-in">Let's build<br><em style="color:var(--accent);font-style:italic;">silicon.</em></h2>
+    <p class="contact-subtitle fade-in">
+      I'm actively seeking VLSI opportunities — <strong>Design Engineer</strong>, <strong>Physical Design Engineer</strong>, <strong>STA Engineer</strong>, <strong>Analog Layout Engineer</strong>, <strong>FPGA Engineer</strong>, or <strong>Verification / DV Engineer</strong>. Let's connect and build something remarkable together.
+    </p>
+    <div class="contact-links fade-in">
+      <a href="mailto:shravanthiamunikoti@gmail.com" class="contact-link">
+        <div>
+          <div class="contact-link-label">Email</div>
+          <div class="contact-link-val">shravanthiamunikoti@gmail.com</div>
+        </div>
+        <div class="contact-link-arrow">→</div>
+      </a>
+      <a href="https://www.linkedin.com/in/shravanthi-a-munikoti-84b0821a9" target="_blank" class="contact-link">
+        <div>
+          <div class="contact-link-label">LinkedIn</div>
+          <div class="contact-link-val">linkedin.com/in/shravanthi-a-munikoti</div>
+        </div>
+        <div class="contact-link-arrow">→</div>
+      </a>
+      <a href="tel:+919343453008" class="contact-link">
+        <div>
+          <div class="contact-link-label">Phone</div>
+          <div class="contact-link-val">+91 9343453008</div>
+        </div>
+        <div class="contact-link-arrow">→</div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div>© 2025 <span>Shravanthi A Munikoti</span> · VLSI Engineer — RTL · Physical Design · STA · Analog · FPGA · Verification</div>
+  <div class="footer-links">
+    <a href="mailto:shravanthiamunikoti@gmail.com">Email</a>
+    <a href="https://www.linkedin.com/in/shravanthi-a-munikoti-84b0821a9" target="_blank">LinkedIn</a>
+  </div>
+</footer>
+
+<script>
+  // Custom cursor
+  const cursor = document.getElementById('cursor');
+  const ring = document.getElementById('cursorRing');
+  const trail = document.getElementById('cursorTrail');
+  let mx = 0, my = 0, rx = 0, ry = 0, tx = 0, ty = 0;
+
+  document.addEventListener('mousemove', e => {
+    mx = e.clientX; my = e.clientY;
+    cursor.style.transform = `translate(${mx - 5}px, ${my - 5}px)`;
+  });
+
+  function animateRing() {
+    rx += (mx - rx) * 0.12;
+    ry += (my - ry) * 0.12;
+    ring.style.transform = `translate(${rx - 18}px, ${ry - 18}px)`;
+    tx += (mx - tx) * 0.07;
+    ty += (my - ty) * 0.07;
+    trail.style.transform = `translate(${tx - 2.5}px, ${ty - 2.5}px)`;
+    requestAnimationFrame(animateRing);
+  }
+  animateRing();
+
+  document.querySelectorAll('a, button').forEach(el => {
+    el.addEventListener('mouseenter', () => {
+      ring.style.width = '56px'; ring.style.height = '56px'; ring.style.opacity = '0.7';
+      cursor.style.width = '14px'; cursor.style.height = '14px';
+    });
+    el.addEventListener('mouseleave', () => {
+      ring.style.width = '36px'; ring.style.height = '36px'; ring.style.opacity = '0.4';
+      cursor.style.width = '10px'; cursor.style.height = '10px';
+    });
+  });
+
+  // Scroll fade-in
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+  // Hero immediate reveal
+  document.querySelectorAll('#hero .fade-in').forEach((el, i) => {
+    setTimeout(() => el.classList.add('visible'), 100 + i * 120);
+  });
+</script>
+</body>
+</html>
