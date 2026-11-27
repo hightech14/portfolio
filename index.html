@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Shravanthi A Munikoti — VLSI Engineer | Physical Design · Analog · STA · RTL · Verification</title>
+<title>Shravanthi A Munikoti — VLSI Engineer | RTL · Physical Design · STA · Analog &amp; Mixed-Signal · Verification</title>
 <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Mono:wght@300;400;500&family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
   :root {
@@ -633,6 +633,15 @@
     .hero-stats { gap: 28px; }
     footer { flex-direction: column; gap: 16px; text-align: center; }
   }
+
+  .project-metrics { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 24px; }
+  .metric-box { background: var(--bg3); border: 1px solid var(--border); padding: 16px; text-align: center; }
+  .metric-val { font-family: var(--serif); font-size: 24px; color: var(--accent); display: block; line-height: 1; margin-bottom: 6px; }
+  .metric-lbl { font-family: var(--mono); font-size: 10px; color: var(--text3); text-transform: uppercase; letter-spacing: 0.08em; }
+  .status-chip { font-family: var(--mono); font-size: 10px; color: var(--accent4); border: 1px solid rgba(251,191,36,0.35); background: rgba(251,191,36,0.06); padding: 2px 8px; margin-left: 10px; letter-spacing: 0.08em; text-transform: uppercase; }
+  .project-card.wide { grid-column: span 2; }
+  @media (max-width: 768px) { .project-metrics { grid-template-columns: repeat(2, 1fr); } .project-card.wide { grid-column: span 1; } }
+
 </style>
 </head>
 <body>
@@ -641,7 +650,6 @@
 <div class="cursor-ring" id="cursorRing"></div>
 <div class="cursor-trail" id="cursorTrail"></div>
 
-<!-- NAV -->
 <nav>
   <div class="nav-logo">S<span>.</span>Munikoti</div>
   <div class="nav-links">
@@ -655,7 +663,6 @@
   <a href="mailto:shravanthiamunikoti@gmail.com" class="nav-cta">Hire Me</a>
 </nav>
 
-<!-- HERO -->
 <section id="hero">
   <div class="hero-grid"></div>
   <div class="hero-orb orb1"></div>
@@ -663,99 +670,62 @@
   <div class="hero-orb orb3"></div>
   <div class="hero-content">
     <div class="hero-badge fade-in">Available for Opportunities</div>
-    <h1 class="hero-name fade-in stagger-1">
-      Shravanthi<br><em>A Munikoti</em>
-    </h1>
+    <h1 class="hero-name fade-in stagger-1">Shravanthi<br><em>A Munikoti</em></h1>
     <div class="hero-title fade-in stagger-2">
-      VLSI Engineer · <span>RTL · Physical Design · STA · Analog · FPGA · Verification</span>
+      VLSI Engineer · <span>RTL · Physical Design · STA · Analog &amp; Mixed-Signal · Verification</span>
     </div>
     <p class="hero-desc fade-in stagger-3">
-      M.Tech student in VLSI System Design with expertise spanning the <strong>full silicon stack</strong> — from RTL design and physical implementation to analog layout, static timing analysis, and FPGA prototyping. I bring a unique analytical lens sharpened through semiconductor patent engineering.
+      M.Tech student in VLSI System Design with a background in patent engineering. I channel high-speed digital design, STA, UVM, and analog &amp; mixed-signal design toward <strong>next-generation AI and GPU architecture</strong> — from RTL all the way to GDSII.
     </p>
     <div class="hero-actions fade-in">
       <a href="mailto:shravanthiamunikoti@gmail.com" class="btn-primary">Get In Touch →</a>
       <a href="https://www.linkedin.com/in/shravanthi-a-munikoti-84b0821a9" target="_blank" class="btn-outline">↗ LinkedIn</a>
     </div>
     <div class="hero-stats fade-in">
-      <div class="stat-item">
-        <div class="stat-num">8<span>.7</span></div>
-        <div class="stat-label">BE CGPA</div>
-      </div>
-      <div class="stat-item">
-        <div class="stat-num">1<span>yr+</span></div>
-        <div class="stat-label">Industry Exp.</div>
-      </div>
-      <div class="stat-item">
-        <div class="stat-num">6<span>+</span></div>
-        <div class="stat-label">VLSI Projects</div>
-      </div>
-      <div class="stat-item">
-        <div class="stat-num">100<span>%</span></div>
-        <div class="stat-label">Coverage Goals</div>
-      </div>
+      <div class="stat-item"><div class="stat-num">9<span>.75</span></div><div class="stat-label">M.Tech CGPA</div></div>
+      <div class="stat-item"><div class="stat-num">2<span>yr+</span></div><div class="stat-label">Industry Exp.</div></div>
+      <div class="stat-item"><div class="stat-num">5</div><div class="stat-label">VLSI Projects</div></div>
+      <div class="stat-item"><div class="stat-num">45<span>nm</span></div><div class="stat-label">RTL-to-GDSII Flow</div></div>
     </div>
   </div>
 </section>
 
-<!-- ABOUT -->
 <section id="about">
   <div class="section-inner">
     <div class="section-label fade-in">01 / About</div>
     <h2 class="section-title fade-in">The Engineer<br>Behind the Chip</h2>
     <div class="about-grid">
       <div class="about-text fade-in">
-        <p>
-          I'm a <strong>VLSI System Design M.Tech student</strong> at BMS Institute of Technology & Management, with a strong foundation in electronics engineering (CGPA 8.7) from Sir M Visvesvaraya Institute of Technology.
-        </p>
-        <p>
-          My professional journey as a <strong>Patent Engineer at IP Horizons</strong> gave me an unusual superpower — the ability to deeply analyze semiconductor innovations, reverse-engineer complex circuit architectures, and stay ahead of evolving hardware standards. I now channel that analytical rigor into hands-on VLSI engineering.
-        </p>
-        <p>
-          I work across the <strong>full VLSI design flow</strong>: <strong>RTL Design</strong> in Verilog & SystemVerilog, <strong>Physical Design</strong> (floorplanning, placement, routing, DRC/LVS sign-off), <strong>Static Timing Analysis (STA)</strong> with PrimeTime, <strong>Analog & Custom Design</strong> using Synopsys Custom Compiler and Cadence Virtuoso, and <strong>FPGA prototyping</strong> on Xilinx platforms. I also build <strong>UVM-based functional verification</strong> environments for complex SoC IP blocks.
-        </p>
-        <p>
-          Whether it's a <strong>Design Engineer</strong>, <strong>Physical Design Engineer</strong>, <strong>STA Engineer</strong>, <strong>Analog Layout Engineer</strong>, or <strong>Verification / DV Engineer</strong> role — I'm equipped to contribute at every layer of silicon development.
-        </p>
-        <p>
-          Beyond the lab, I'm a state-level throwball player, swimmer, and passionate about drawing & painting — proof that precision and creativity go hand in hand.
-        </p>
+        <p>I'm an <strong>M.Tech student in VLSI System Design</strong> at BMS Institute of Technology &amp; Management (CGPA 9.75), building on an electronics &amp; communication degree from Sir M Visvesvaraya Institute of Technology.</p>
+        <p>Before moving into hands-on design, I worked as a <strong>Patent Engineer at IP Horizons</strong>, analysing semiconductor and EV hardware, building claim charts, and running prior-art, infringement, and invalidity searches — a habit of precision that now shapes how I approach design and verification.</p>
+        <p>I work across the <strong>full silicon stack</strong>: <strong>RTL design</strong> and <strong>UVM verification</strong>, <strong>physical design</strong> in Cadence Genus and Innovus, <strong>static timing analysis</strong> with MMMC and SDC, and <strong>analog &amp; mixed-signal design</strong> in Cadence Virtuoso and Synopsys Custom Compiler — plus FPGA prototyping on Xilinx platforms.</p>
+        <p>Right now I'm focused on <strong>AI hardware</strong>: a zero-skip systolic-array accelerator taken from RTL to GDSII, and a hardware-software co-design and performance model of an NPU.</p>
+        <p>Beyond the lab, I've represented Karnataka at state-level throwball, swim, and paint — proof that precision and creativity go hand in hand.</p>
       </div>
       <div class="about-right fade-in stagger-1">
-        <div class="info-card">
-          <div class="info-card-label">Location</div>
-          <div class="info-card-value">Bengaluru, India</div>
-        </div>
-        <div class="info-card">
-          <div class="info-card-label">Email</div>
-          <div class="info-card-value"><a href="mailto:shravanthiamunikoti@gmail.com">shravanthiamunikoti@gmail.com</a></div>
-        </div>
-        <div class="info-card">
-          <div class="info-card-label">Phone</div>
-          <div class="info-card-value">+91 9343453008</div>
-        </div>
-        <div class="info-card">
-          <div class="info-card-label">LinkedIn</div>
-          <div class="info-card-value"><a href="https://www.linkedin.com/in/shravanthi-a-munikoti-84b0821a9" target="_blank">linkedin.com/in/shravanthi-a-munikoti</a></div>
-        </div>
+        <div class="info-card"><div class="info-card-label">Location</div><div class="info-card-value">Bengaluru, India</div></div>
+        <div class="info-card"><div class="info-card-label">Email</div><div class="info-card-value"><a href="mailto:shravanthiamunikoti@gmail.com">shravanthiamunikoti@gmail.com</a></div></div>
+        <div class="info-card"><div class="info-card-label">Phone</div><div class="info-card-value">+91 9343453008</div></div>
+        <div class="info-card"><div class="info-card-label">LinkedIn</div><div class="info-card-value"><a href="https://www.linkedin.com/in/shravanthi-a-munikoti-84b0821a9" target="_blank">linkedin.com/in/shravanthi-a-munikoti</a></div></div>
         <div class="info-card">
           <div class="info-card-label">Target VLSI Roles</div>
           <div class="interest-tags">
             <span class="interest-tag">🔩 Physical Design Engineer</span>
             <span class="interest-tag">⏱️ STA Engineer</span>
+            <span class="interest-tag">🎛️ Analog / Mixed-Signal Design</span>
             <span class="interest-tag">⚡ Analog Layout Engineer</span>
-            <span class="interest-tag">🖥️ FPGA Design Engineer</span>
             <span class="interest-tag">🔬 Design Verification (DV)</span>
             <span class="interest-tag">💻 RTL Design Engineer</span>
+            <span class="interest-tag">🧠 AI / GPU Architecture</span>
           </div>
         </div>
         <div class="info-card">
-        <div class="info-card">
-          <div class="info-card-label">Interests & Activities</div>
+          <div class="info-card-label">Achievements &amp; Interests</div>
           <div class="interest-tags">
-            <span class="interest-tag">🏐 Throwball (State Level)</span>
+            <span class="interest-tag">🏐 Karnataka State Throwball</span>
+            <span class="interest-tag">🏆 5G Digital Down Converter — VTU Best Project Nominee</span>
             <span class="interest-tag">🏊 Swimming</span>
-            <span class="interest-tag">🎨 Drawing & Painting</span>
-            <span class="interest-tag">🏆 VTU Best Project Nominee</span>
+            <span class="interest-tag">🎨 Drawing &amp; Painting</span>
           </div>
         </div>
       </div>
@@ -763,369 +733,229 @@
   </div>
 </section>
 
-<!-- SKILLS -->
 <section id="skills">
   <div class="section-inner">
     <div class="section-label fade-in">02 / Skills</div>
     <h2 class="section-title fade-in">Technical Toolkit</h2>
-    <p class="section-subtitle fade-in">From RTL to GDSII — tools and methodologies across the complete ASIC/FPGA design, physical implementation, analog, and verification flow.</p>
+    <p class="section-subtitle fade-in">From RTL to GDSII — digital, physical, analog &amp; mixed-signal, and verification tools across the complete design flow.</p>
     <div class="skills-grid">
-      <div class="skill-block fade-in">
+      <div class="skill-block fade-in ">
         <div class="skill-icon">💻</div>
-        <div class="skill-name">Hardware Languages</div>
-        <div class="skill-tags">
-          <span class="skill-tag">Verilog</span>
-          <span class="skill-tag">SystemVerilog</span>
-          <span class="skill-tag">VHDL (basics)</span>
-          <span class="skill-tag">C</span>
-          <span class="skill-tag">Java</span>
-        </div>
+        <div class="skill-name">Languages</div>
+        <div class="skill-tags"><span class="skill-tag">Verilog</span><span class="skill-tag">SystemVerilog</span><span class="skill-tag">C</span><span class="skill-tag">Java</span><span class="skill-tag">TCL</span></div>
       </div>
       <div class="skill-block fade-in stagger-1">
         <div class="skill-icon">🔬</div>
-        <div class="skill-name">Verification & DV</div>
-        <div class="skill-tags">
-          <span class="skill-tag">UVM</span>
-          <span class="skill-tag">Functional Verification</span>
-          <span class="skill-tag">RTL Design</span>
-          <span class="skill-tag">Constrained-Random</span>
-          <span class="skill-tag">Assertion-Based (SVA)</span>
-          <span class="skill-tag">Code Coverage</span>
-        </div>
+        <div class="skill-name">Design &amp; Verification</div>
+        <div class="skill-tags"><span class="skill-tag">UVM</span><span class="skill-tag">Functional Verification</span><span class="skill-tag">RTL Design</span><span class="skill-tag">Constrained-Random</span><span class="skill-tag">Assertion-Based (SVA)</span><span class="skill-tag">Functional Coverage</span><span class="skill-tag">Code Coverage</span></div>
       </div>
       <div class="skill-block fade-in stagger-2">
         <div class="skill-icon">🔩</div>
-        <div class="skill-name">Physical Design</div>
-        <div class="skill-tags">
-          <span class="skill-tag">Floorplanning</span>
-          <span class="skill-tag">Placement & Routing</span>
-          <span class="skill-tag">DRC / LVS Sign-off</span>
-          <span class="skill-tag">RC Extraction</span>
-          <span class="skill-tag">GDSII Flow</span>
-          <span class="skill-tag">Layout (Custom Compiler)</span>
-        </div>
+        <div class="skill-name">Physical Design &amp; Sign-off</div>
+        <div class="skill-tags"><span class="skill-tag">Floorplanning</span><span class="skill-tag">Power Planning (PNS/PNA)</span><span class="skill-tag">Place &amp; Route</span><span class="skill-tag">Clock Tree Synthesis</span><span class="skill-tag">IR Drop Analysis</span><span class="skill-tag">DRC / LVS</span></div>
       </div>
-      <div class="skill-block fade-in">
+      <div class="skill-block fade-in ">
         <div class="skill-icon">⏱️</div>
-        <div class="skill-name">Static Timing Analysis (STA)</div>
-        <div class="skill-tags">
-          <span class="skill-tag">PrimeTime (PT)</span>
-          <span class="skill-tag">Setup / Hold Analysis</span>
-          <span class="skill-tag">Timing Closure</span>
-          <span class="skill-tag">SDC Constraints</span>
-          <span class="skill-tag">Critical Path Opt.</span>
-        </div>
+        <div class="skill-name">Timing Analysis</div>
+        <div class="skill-tags"><span class="skill-tag">Static Timing Analysis</span><span class="skill-tag">MMMC</span><span class="skill-tag">SDC Constraints</span><span class="skill-tag">PrimeTime</span><span class="skill-tag">Timing Closure</span></div>
       </div>
       <div class="skill-block fade-in stagger-1">
-        <div class="skill-icon">⚡</div>
-        <div class="skill-name">Analog & Custom Design</div>
-        <div class="skill-tags">
-          <span class="skill-tag">CMOS Transistor Design</span>
-          <span class="skill-tag">Schematic Capture</span>
-          <span class="skill-tag">Cadence Virtuoso</span>
-          <span class="skill-tag">Synopsys Custom Compiler</span>
-          <span class="skill-tag">Post-Layout Simulation</span>
-          <span class="skill-tag">Parasitic Extraction</span>
-        </div>
+        <div class="skill-icon">🎛️</div>
+        <div class="skill-name">Analog &amp; Mixed-Signal</div>
+        <div class="skill-tags"><span class="skill-tag">Analog Design</span><span class="skill-tag">Mixed-Signal IC Design</span><span class="skill-tag">Cadence Virtuoso</span><span class="skill-tag">Synopsys Custom Compiler</span><span class="skill-tag">Schematic &amp; Layout</span><span class="skill-tag">Post-Layout Simulation</span><span class="skill-tag">Parasitic Extraction</span><span class="skill-tag">Post-Silicon Characterization</span></div>
       </div>
       <div class="skill-block fade-in stagger-2">
-        <div class="skill-icon">🖥️</div>
-        <div class="skill-name">FPGA Design</div>
-        <div class="skill-tags">
-          <span class="skill-tag">Xilinx Vivado / ISE</span>
-          <span class="skill-tag">Nexys A7 FPGA</span>
-          <span class="skill-tag">FPGA Prototyping</span>
-          <span class="skill-tag">Timing Closure on FPGA</span>
-          <span class="skill-tag">Hardware Deployment</span>
-        </div>
+        <div class="skill-icon">🧠</div>
+        <div class="skill-name">AI Hardware</div>
+        <div class="skill-tags"><span class="skill-tag">NPU Co-Design</span><span class="skill-tag">Systolic Arrays</span><span class="skill-tag">INT8 MAC Datapaths</span><span class="skill-tag">Dataflow Modelling</span><span class="skill-tag">HW-SW Partitioning</span></div>
       </div>
-      <div class="skill-block fade-in">
-        <div class="skill-icon">📡</div>
-        <div class="skill-name">Protocols & SoC</div>
-        <div class="skill-tags">
-          <span class="skill-tag">AXI4-Stream</span>
-          <span class="skill-tag">AHB / APB</span>
-          <span class="skill-tag">SoC Architecture</span>
-          <span class="skill-tag">Bus Interconnects</span>
-        </div>
-      </div>
-      <div class="skill-block fade-in stagger-1">
+      <div class="skill-block fade-in ">
         <div class="skill-icon">🛠️</div>
         <div class="skill-name">EDA Tools</div>
-        <div class="skill-tags">
-          <span class="skill-tag">Synopsys Design Compiler</span>
-          <span class="skill-tag">PrimeTime (STA)</span>
-          <span class="skill-tag">Synopsys Custom Compiler</span>
-          <span class="skill-tag">Cadence Virtuoso</span>
-          <span class="skill-tag">Xilinx Vivado</span>
-          <span class="skill-tag">MATLAB / NS2</span>
-        </div>
+        <div class="skill-tags"><span class="skill-tag">Synopsys Design Compiler</span><span class="skill-tag">PrimeTime</span><span class="skill-tag">Cadence Genus</span><span class="skill-tag">Cadence Innovus</span><span class="skill-tag">Cadence Xcelium</span><span class="skill-tag">Cadence Virtuoso</span><span class="skill-tag">Xilinx Vivado / ISE</span></div>
+      </div>
+      <div class="skill-block fade-in stagger-1">
+        <div class="skill-icon">📡</div>
+        <div class="skill-name">Protocols &amp; FPGA</div>
+        <div class="skill-tags"><span class="skill-tag">AXI4-Stream</span><span class="skill-tag">AHB / APB</span><span class="skill-tag">Verification IP (VIP)</span><span class="skill-tag">Nexys A7 FPGA</span><span class="skill-tag">FPGA Prototyping</span></div>
       </div>
       <div class="skill-block fade-in stagger-2">
         <div class="skill-icon">📑</div>
-        <div class="skill-name">Domain Knowledge</div>
-        <div class="skill-tags">
-          <span class="skill-tag">Patent Analysis</span>
-          <span class="skill-tag">IEEE Research</span>
-          <span class="skill-tag">WIPO / USPTO</span>
-          <span class="skill-tag">Semiconductor IP</span>
-          <span class="skill-tag">Claim Charting</span>
-        </div>
+        <div class="skill-name">IP &amp; Standards</div>
+        <div class="skill-tags"><span class="skill-tag">Patent Claim Drafting</span><span class="skill-tag">Prior Art Search (IEEE/WIPO/USPTO)</span><span class="skill-tag">Claim Charting</span><span class="skill-tag">Patent Filing (Indian Patents Act, PCT / Paris)</span></div>
       </div>
     </div>
   </div>
 </section>
 
-<!-- EXPERIENCE -->
 <section id="experience">
   <div class="section-inner">
     <div class="section-label fade-in">03 / Experience</div>
     <h2 class="section-title fade-in">Where I've Worked</h2>
-    <p class="section-subtitle fade-in">From semiconductor patent engineering to ASIC design training — building expertise at every stage.</p>
+    <p class="section-subtitle fade-in">From ASIC design-flow training to semiconductor patent engineering — building depth at every stage.</p>
 
-    <!-- IP Horizons -->
     <div class="exp-card fade-in">
       <div class="exp-header">
         <div class="exp-title">Patent Engineer</div>
         <div class="exp-period">Feb 2024 – Sept 2025</div>
       </div>
       <div class="exp-company">IP Horizons</div>
-      <div class="exp-type">Semiconductor & Electrical (EV) Hardware IP</div>
+      <div class="exp-type">Patent Search, Infringement &amp; Litigation Support — Software, Pharma, Biotech, Medical, Automotive, Electrical (EV)</div>
       <ul class="exp-points">
-        <li><strong>Technical Architecture Analysis:</strong> Conducted deep-dive evaluations of semiconductor and electrical hardware designs to identify core innovations and patentability.</li>
-        <li><strong>Complex System Reverse Engineering:</strong> Analyzed intricate circuit claims and hardware specifications to develop detailed <strong>Claim Charts</strong> for advanced technology sectors.</li>
-        <li><strong>Prior Art Research:</strong> Leveraged IEEE, WIPO, and USPTO databases to research cutting-edge hardware developments and maintain awareness of evolving industry standards.</li>
-        <li>Managed regulatory filings including Foreign Filing License (Form-25) requests for overseas patent protection.</li>
+        <li><strong>Prior Art Searches (Patentability / Novelty):</strong> Identified pertinent prior art for invention disclosures, with colour-coded references so clients could see relevance at a glance.</li>
+        <li><strong>Infringement Searches:</strong> Conducted infringement analyses and built detailed <strong>claim charts</strong> across software, pharmaceuticals, biotechnology, medical devices, automotive, and electrical (EV) sectors.</li>
+        <li>Compared patent claims against accused products or processes, and created <strong>evidence-of-use (EoU)</strong> and <strong>invalidity charts</strong> supporting enforcement and litigation strategy.</li>
+        <li><strong>Invalidity Searches:</strong> Prepared claim construction and searched US, EPO, WIPO, Japan, and Korea patent databases plus non-patent literature (Google, IEEE) for prior art not already of record.</li>
+        <li>Provided expert opinions on infringement and validity in support of litigation, using advanced patent litigation support tools and databases.</li>
+        <li>Prepared and filed <strong>Foreign Filing License (Form-25)</strong> requests with the Intellectual Property Office for overseas patent filings.</li>
       </ul>
       <div class="exp-chips">
-        <span class="exp-chip chip-green">Semiconductor IP</span>
-        <span class="exp-chip chip-blue">IEEE / USPTO Research</span>
-        <span class="exp-chip chip-yellow">Claim Charting</span>
+        <span class="exp-chip chip-green">Prior Art &amp; Invalidity Searches</span>
+        <span class="exp-chip chip-blue">Claim &amp; EoU Charting</span>
+        <span class="exp-chip chip-yellow">Litigation Support</span>
       </div>
     </div>
 
-    <!-- Maven Silicon -->
     <div class="exp-card fade-in stagger-1">
       <div class="exp-header">
-        <div class="exp-title">Trainee Engineer</div>
+        <div class="exp-title">Trainee</div>
         <div class="exp-period">Dec 2022 – Dec 2023</div>
       </div>
       <div class="exp-company">Maven Silicon Pvt. Ltd.</div>
-      <div class="exp-type">ASIC Design Flow Training — RTL, Functional Verification & SoC Architecture</div>
+      <div class="exp-type">ASIC Design Flow Training — RTL, Functional Verification &amp; SoC Architecture</div>
       <ul class="exp-points">
-        <li>Completed <strong>12 months</strong> of industry-aligned training covering the complete ASIC Design Flow: RTL design, functional verification, and SoC architecture.</li>
-        <li>Developed expertise in <strong>SystemVerilog and UVM</strong> to build scalable, reusable verification environments for complex digital blocks.</li>
-        <li>Executed <strong>constrained-random testing</strong> and assertion-based verification to achieve <strong>100% functional and code coverage</strong> on assigned projects.</li>
-        <li>Designed and verified a <strong>1x3 Router</strong> in Verilog HDL — validated arbitration logic and FIFO buffers under various traffic scenarios.</li>
-        <li>Built a comprehensive UVM environment for <strong>AHB to APB Bridge</strong> verification — achieved 100% functional coverage with constrained-random test cases.</li>
+        <li>Completed <strong>12 months</strong> of industry-aligned training on the ASIC design flow, covering RTL design, functional verification, and SoC architecture.</li>
+        <li>Built expertise in <strong>SystemVerilog and UVM</strong> to create scalable, reusable verification environments for complex digital blocks.</li>
+        <li>Executed <strong>constrained-random</strong> and <strong>assertion-based verification</strong> to reach <strong>100% functional and code coverage</strong> on assigned projects, including design and verification of a <strong>1x3 router</strong>.</li>
+        <li><strong>Interface Protocol Verification:</strong> Designed and validated <strong>verification IP (VIP)</strong> for AXI and APB protocols, implementing driver, monitor, and scoreboard components in a UVM testbench to verify complex SoC interconnects.</li>
       </ul>
       <div class="exp-chips">
         <span class="exp-chip chip-green">UVM Verification</span>
-        <span class="exp-chip chip-blue">SystemVerilog</span>
+        <span class="exp-chip chip-blue">AXI / APB VIP</span>
         <span class="exp-chip chip-yellow">100% Coverage</span>
       </div>
     </div>
   </div>
 </section>
 
-<!-- PROJECTS -->
 <section id="projects">
   <div class="section-inner">
     <div class="section-label fade-in">04 / Projects</div>
     <h2 class="section-title fade-in">What I've Built</h2>
-    <p class="section-subtitle fade-in">Hardware designs and verification environments spanning FPGAs, SoC protocols, memory, and arithmetic units.</p>
+    <p class="section-subtitle fade-in">AI accelerators, RTL-to-GDSII physical design, FPGA prototyping, and full-custom analog &amp; layout work.</p>
     <div class="projects-grid">
 
-      <!-- Featured: FIFO -->
       <div class="project-card featured fade-in">
         <div class="project-num">01 · FEATURED</div>
-        <div class="project-title">FIFO with AXI4-Stream Interface</div>
-        <div class="project-desc">
-          Designed and implemented a synchronous/asynchronous FIFO buffer in Verilog, deployed on a Nexys A7 DDR4 FPGA board. Integrated AXI4-Stream protocol signals (TREADY, TVALID) for standardized high-bandwidth SoC communication. Achieved timing closure at 100 MHz with zero setup/hold violations.
+        <div class="project-title">Zero-Skip Systolic Array AI Accelerator: RTL-to-GDSII</div>
+        <div class="project-desc">An 8x8 output-stationary INT8 systolic-array accelerator in SystemVerilog with MAC-based processing elements, input delay-line skewing, and a zero-skip mechanism that avoids wasted computation on zero operands — taken through the full RTL-to-GDSII flow on a 45nm node.</div>
+        <div class="project-metrics">
+          <div class="metric-box"><span class="metric-val">+4.42 ns</span><span class="metric-lbl">Post-route setup WNS</span></div>
+          <div class="metric-box"><span class="metric-val">0.874 mW</span><span class="metric-lbl">Total power @ 100 MHz</span></div>
+          <div class="metric-box"><span class="metric-val">30,303 µm²</span><span class="metric-lbl">Area · 10,912 cells</span></div>
+          <div class="metric-box"><span class="metric-val">65.7%</span><span class="metric-lbl">Post-route cell density</span></div>
         </div>
         <div class="project-highlights">
-          <div class="highlight-item">Synchronous & asynchronous FIFO implemented and validated on FPGA hardware</div>
-          <div class="highlight-item">AXI4-Stream (TREADY, TVALID) integration for SoC-standard communication</div>
-          <div class="highlight-item">Timing closure at 100 MHz — all STA requirements met with zero violations</div>
-          <div class="highlight-item">Layered testbench validating "Full" and "Empty" corner cases for zero data loss</div>
+          <div class="highlight-item">8x8 output-stationary INT8 array with MAC-based PEs and input delay-line skewing</div>
+          <div class="highlight-item">Zero-skip keeps results bit-exact with unchanged latency</div>
+          <div class="highlight-item">Matrix-multiply behaviour verified with a SystemVerilog testbench in Cadence Xcelium</div>
+          <div class="highlight-item">SDC-constrained synthesis in Cadence Genus; place &amp; route in Innovus</div>
+          <div class="highlight-item">Timing closed at 10 ns (100 MHz) with zero violating paths and zero DRV violations</div>
         </div>
-        <div class="project-tags">
-          <span class="project-tag">Verilog</span>
-          <span class="project-tag">AXI4-Stream</span>
-          <span class="project-tag">FPGA (Nexys A7)</span>
-          <span class="project-tag">STA</span>
-          <span class="project-tag">Xilinx Vivado</span>
-        </div>
+        <div class="project-tags"><span class="project-tag">SystemVerilog</span><span class="project-tag">Cadence Xcelium</span><span class="project-tag">Cadence Genus</span><span class="project-tag">Cadence Innovus</span><span class="project-tag">SDC</span><span class="project-tag">Physical Design</span><span class="project-tag">45nm</span><span class="project-tag">INT8 MAC</span></div>
       </div>
 
-      <!-- CLA Adder -->
+      <div class="project-card wide fade-in">
+        <div class="project-num">02 · IN PROGRESS <span class="status-chip">Ongoing</span></div>
+        <div class="project-title">Hardware-Software Co-Design &amp; Modelling of an NPU</div>
+        <div class="project-desc">A co-design flow for a neural processing unit, partitioning AI workloads between a hardware accelerator and the software runtime, with a performance model to evaluate trade-offs before analog implementation.</div>
+        <div class="project-highlights">
+          <div class="highlight-item">Hardware-software partitioning of AI workloads between accelerator and runtime</div>
+          <div class="highlight-item">Performance model of the NPU compute array and memory hierarchy — throughput, data movement, and power/area trade-offs</div>
+          <div class="highlight-item">Python model of the compute array and dataflow to evaluate performance and data movement ahead of analog implementation</div>
+        </div>
+        <div class="project-tags"><span class="project-tag">NPU</span><span class="project-tag">HW-SW Co-Design</span><span class="project-tag">Performance Modelling</span><span class="project-tag">Python</span><span class="project-tag">Dataflow</span><span class="project-tag">Analog Implementation</span></div>
+      </div>
+
       <div class="project-card fade-in">
-        <div class="project-num">02</div>
-        <div class="project-title">32-Bit Pipelined Carry Look Ahead Adder</div>
-        <div class="project-desc">
-          High-performance 32-bit CLA architecture using Majority Logic gates with pipelining to maximize throughput and reduce critical path delay for arithmetic units.
-        </div>
-        <div class="project-highlights">
-          <div class="highlight-item">Majority Logic gates for optimized computational efficiency</div>
-          <div class="highlight-item">Pipelining to enhance throughput & minimize critical path delay</div>
-          <div class="highlight-item">Rigorous timing analyses to verify performance gains</div>
-        </div>
-        <div class="project-tags">
-          <span class="project-tag">Verilog</span>
-          <span class="project-tag">Pipelining</span>
-          <span class="project-tag">Timing Analysis</span>
-        </div>
-      </div>
-
-      <!-- SRAM -->
-      <div class="project-card fade-in stagger-1">
         <div class="project-num">03</div>
-        <div class="project-title">6T SRAM Memory Design</div>
-        <div class="project-desc">
-          Full custom design of a 6T SRAM cell from schematic to physical layout in Synopsys Custom Compiler. Post-layout simulations verified propagation delay and power consumption against spec.
-        </div>
+        <div class="project-title">FIFO with AXI4-Stream Interface</div>
+        <div class="project-desc">A high-speed synchronous FIFO in Verilog for reliable buffering and flow control within a single clock domain, validated on a Nexys A7 DDR4 FPGA.</div>
         <div class="project-highlights">
-          <div class="highlight-item">Schematic to physical layout with optimized cell area & symmetry</div>
-          <div class="highlight-item">Parasitic extraction and post-layout simulation</div>
-          <div class="highlight-item">Propagation delay & power verified against target specs</div>
+          <div class="highlight-item">Bitstream deployed and tested on Nexys A7 DDR4 FPGA hardware</div>
+          <div class="highlight-item">Timing closure at 100 MHz via STA and critical-path optimisation — zero setup/hold violations</div>
+          <div class="highlight-item">AXI4-Stream (TREADY/TVALID) integration, with optimised pointer logic and Full/Empty flag generation for PPA</div>
         </div>
-        <div class="project-tags">
-          <span class="project-tag">Synopsys Custom Compiler</span>
-          <span class="project-tag">Layout</span>
-          <span class="project-tag">Parasitic Extraction</span>
-        </div>
+        <div class="project-tags"><span class="project-tag">Verilog</span><span class="project-tag">AXI4-Stream</span><span class="project-tag">FPGA</span><span class="project-tag">STA</span><span class="project-tag">PPA</span></div>
       </div>
 
-      <!-- Parity Generator -->
-      <div class="project-card fade-in">
-        <div class="project-num">04 · PHYSICAL DESIGN SPRINT</div>
-        <div class="project-title">4-Bit Parity Generator & Checker — End-to-End Full-Custom Design</div>
-        <div class="project-desc">
-          Completed an intensive <strong>8-hour VLSI Design Sprint</strong> executing a complete Silicon-to-Verification flow for a 4-bit Parity Generator and Checker using the <strong>Synopsys Custom Compiler suite</strong>. Associated with BMS Institute of Technology and Management.
-        </div>
-        <div class="project-highlights">
-          <div class="highlight-item"><strong>Bottom-Up Library Development:</strong> Designed and characterized fundamental cells (XOR gates, Inverters) from scratch — schematic capture, manual transistor sizing, and custom layout for each foundational block.</div>
-          <div class="highlight-item"><strong>System-Level Integration:</strong> Leveraged the custom-built cell library to architect the 4-bit parity logic with optimized signal paths for error detection.</div>
-          <div class="highlight-item"><strong>Physical Verification Sign-off:</strong> Achieved DRC-clean status and passed LVS (Layout vs. Schematic), guaranteeing 100% structural equivalence between physical layout and intended logic.</div>
-          <div class="highlight-item"><strong>Post-Layout Characterization:</strong> Performed RC Extraction and post-layout simulations to validate timing and signal integrity, accounting for parasitic effects in nanometer-scale interconnects.</div>
-          <div class="highlight-item"><strong>High-Pressure Delivery:</strong> Managed the entire design cycle — from schematic entry to GDSII-ready verification — within a strict 8-hour deadline.</div>
-        </div>
-        <div class="project-tags">
-          <span class="project-tag">Full-Custom Design</span>
-          <span class="project-tag">Synopsys Custom Compiler</span>
-          <span class="project-tag">Physical Design</span>
-          <span class="project-tag">DRC / LVS</span>
-          <span class="project-tag">RC Extraction</span>
-          <span class="project-tag">CMOS Layout</span>
-          <span class="project-tag">Post-Layout Sim</span>
-          <span class="project-tag">GDSII Flow</span>
-        </div>
-      </div>
-
-      <!-- Router -->
-      <div class="project-card fade-in">
-        <div class="project-num">05</div>
-        <div class="project-title">1x3 Router — RTL Design & Verification</div>
-        <div class="project-desc">
-          Designed a 1x3 Router in Verilog HDL to route data packets from a single input to three output channels. Built a complete verification suite to validate arbitration logic and internal FIFO buffers.
-        </div>
-        <div class="project-highlights">
-          <div class="highlight-item">Efficient packet routing with correct destination-based arbitration</div>
-          <div class="highlight-item">Verification suite for FIFO buffers and control logic</div>
-          <div class="highlight-item">Simulation across various traffic scenarios without data collision</div>
-        </div>
-        <div class="project-tags">
-          <span class="project-tag">Verilog HDL</span>
-          <span class="project-tag">RTL Design</span>
-          <span class="project-tag">Functional Verification</span>
-        </div>
-      </div>
-
-      <!-- AHB-APB -->
       <div class="project-card fade-in stagger-1">
-        <div class="project-num">06</div>
-        <div class="project-title">AHB to APB Bridge Verification</div>
-        <div class="project-desc">
-          Architected a comprehensive UVM-based verification environment to validate protocol conversion and data integrity between high-performance AHB and low-power APB buses.
-        </div>
+        <div class="project-num">04 · ANALOG &amp; FULL-CUSTOM</div>
+        <div class="project-title">6T SRAM Memory Design</div>
+        <div class="project-desc">A 6T SRAM cell architected from transistor-level schematic to physical layout in Synopsys Custom Compiler, prioritising cell symmetry and area density.</div>
         <div class="project-highlights">
-          <div class="highlight-item">Full UVM environment: agent, monitor, scoreboard, coverage collector</div>
-          <div class="highlight-item">Constrained-random test cases with varying burst sizes and wait states</div>
-          <div class="highlight-item">100% functional coverage and protocol compliance achieved</div>
+          <div class="highlight-item">Post-layout simulation with parasitic extraction — propagation delay and power across multiple process corners</div>
+          <div class="highlight-item">DRC/LVS checks and transient analysis for read/write stability and noise-margin robustness</div>
+          <div class="highlight-item">PPA trade-offs evaluated to minimise bit-line sensing latency and leakage power</div>
         </div>
-        <div class="project-tags">
-          <span class="project-tag">SystemVerilog</span>
-          <span class="project-tag">UVM</span>
-          <span class="project-tag">AHB/APB</span>
-          <span class="project-tag">Constrained-Random</span>
+        <div class="project-tags"><span class="project-tag">Synopsys Custom Compiler</span><span class="project-tag">Analog Design</span><span class="project-tag">Layout</span><span class="project-tag">DRC / LVS</span><span class="project-tag">Parasitic Extraction</span></div>
+      </div>
+
+      <div class="project-card wide fade-in">
+        <div class="project-num">05 · FULL-CUSTOM DESIGN SPRINT</div>
+        <div class="project-title">4-Bit Parity Generator &amp; Checker — Full-Custom VLSI Design</div>
+        <div class="project-desc">A complete silicon-to-verification flow prototyped in an intensive 8-hour sprint using the Synopsys Custom Compiler suite.</div>
+        <div class="project-highlights">
+          <div class="highlight-item"><strong>Cell Design:</strong> bottom-up library (XOR, INV) via schematic capture and manual transistor sizing for optimised CMOS logic</div>
+          <div class="highlight-item"><strong>Physical Design:</strong> custom layouts for foundational blocks, integrated at system level with optimised signal paths</div>
+          <div class="highlight-item"><strong>Sign-off:</strong> 100% DRC/LVS clean, with RC extraction and post-layout simulation to account for nanometre-scale parasitics</div>
+          <div class="highlight-item">Validated timing and signal integrity for a GDSII-ready design under a strict industry-simulated deadline</div>
         </div>
+        <div class="project-tags"><span class="project-tag">Full-Custom Design</span><span class="project-tag">Synopsys Custom Compiler</span><span class="project-tag">CMOS Layout</span><span class="project-tag">DRC / LVS</span><span class="project-tag">RC Extraction</span><span class="project-tag">Post-Layout Sim</span></div>
       </div>
 
     </div>
   </div>
 </section>
 
-<!-- EDUCATION -->
 <section id="education">
   <div class="section-inner">
     <div class="section-label fade-in">05 / Education</div>
     <h2 class="section-title fade-in">Academic Background</h2>
-    <p class="section-subtitle fade-in">Grounded in electronics engineering, specializing in VLSI system design.</p>
+    <p class="section-subtitle fade-in">Grounded in electronics engineering, specialising in VLSI system design.</p>
     <div class="edu-grid">
       <div class="edu-card fade-in">
-        <div class="edu-period">2025 – 2027 (Expected)</div>
+        <div class="edu-period">2025 – 2027</div>
         <div class="edu-degree">Master of Technology in VLSI System Design</div>
-        <div class="edu-school">BMS Institute of Technology & Management</div>
-        <div class="edu-detail">Specialization: RTL Design, Physical Design, Verification, Analog Design, SoC Architecture</div>
-        <div class="edu-detail" style="margin-top:6px; color: var(--accent);">Semester 1 SGPA: 10.0 / 10.0 ✦</div>
+        <div class="edu-school">BMS Institute of Technology &amp; Management</div>
+        <div class="edu-detail" style="color: var(--accent);">CGPA: 9.75</div>
+        <div class="edu-detail" style="margin-top:6px;">Coursework: VLSI Testing · SystemVerilog Verification · Analog / Mixed-Signal IC Design · Physical Design</div>
       </div>
       <div class="edu-card fade-in stagger-1">
         <div class="edu-period">2018 – 2022</div>
-        <div class="edu-degree">Bachelor of Engineering in Electronics & Communication</div>
+        <div class="edu-degree">Bachelor of Engineering in Electronics &amp; Communication</div>
         <div class="edu-school">Sir M Visvesvaraya Institute of Technology</div>
-        <div class="edu-detail">CGPA: 8.7 · Major project nominated for VTU Best Project Award</div>
+        <div class="edu-detail">CGPA: 8.7 · 5G Digital Down Converter nominated for best projects under VTU</div>
       </div>
     </div>
   </div>
 </section>
 
-<!-- CONTACT -->
 <section id="contact">
   <div class="contact-inner">
     <div class="section-label fade-in" style="justify-content:center">06 / Contact</div>
     <h2 class="contact-title fade-in">Let's build<br><em style="color:var(--accent);font-style:italic;">silicon.</em></h2>
-    <p class="contact-subtitle fade-in">
-      I'm actively seeking VLSI opportunities — <strong>Design Engineer</strong>, <strong>Physical Design Engineer</strong>, <strong>STA Engineer</strong>, <strong>Analog Layout Engineer</strong>, <strong>FPGA Engineer</strong>, or <strong>Verification / DV Engineer</strong>. Let's connect and build something remarkable together.
-    </p>
+    <p class="contact-subtitle fade-in">I'm actively seeking VLSI opportunities — <strong>Physical Design</strong>, <strong>STA</strong>, <strong>Analog &amp; Mixed-Signal Design</strong>, <strong>RTL Design</strong>, or <strong>Design Verification</strong> — especially in AI and GPU architecture. Let's connect.</p>
     <div class="contact-links fade-in">
-      <a href="mailto:shravanthiamunikoti@gmail.com" class="contact-link">
-        <div>
-          <div class="contact-link-label">Email</div>
-          <div class="contact-link-val">shravanthiamunikoti@gmail.com</div>
-        </div>
-        <div class="contact-link-arrow">→</div>
-      </a>
-      <a href="https://www.linkedin.com/in/shravanthi-a-munikoti-84b0821a9" target="_blank" class="contact-link">
-        <div>
-          <div class="contact-link-label">LinkedIn</div>
-          <div class="contact-link-val">linkedin.com/in/shravanthi-a-munikoti</div>
-        </div>
-        <div class="contact-link-arrow">→</div>
-      </a>
-      <a href="tel:+919343453008" class="contact-link">
-        <div>
-          <div class="contact-link-label">Phone</div>
-          <div class="contact-link-val">+91 9343453008</div>
-        </div>
-        <div class="contact-link-arrow">→</div>
-      </a>
+      <a href="mailto:shravanthiamunikoti@gmail.com" class="contact-link"><div><div class="contact-link-label">Email</div><div class="contact-link-val">shravanthiamunikoti@gmail.com</div></div><div class="contact-link-arrow">→</div></a>
+      <a href="https://www.linkedin.com/in/shravanthi-a-munikoti-84b0821a9" target="_blank" class="contact-link"><div><div class="contact-link-label">LinkedIn</div><div class="contact-link-val">linkedin.com/in/shravanthi-a-munikoti</div></div><div class="contact-link-arrow">→</div></a>
+      <a href="tel:+919343453008" class="contact-link"><div><div class="contact-link-label">Phone</div><div class="contact-link-val">+91 9343453008</div></div><div class="contact-link-arrow">→</div></a>
     </div>
   </div>
 </section>
 
-<!-- FOOTER -->
 <footer>
-  <div>© 2025 <span>Shravanthi A Munikoti</span> · VLSI Engineer — RTL · Physical Design · STA · Analog · FPGA · Verification</div>
+  <div>© 2026 <span>Shravanthi A Munikoti</span> · VLSI Engineer — RTL · Physical Design · STA · Analog &amp; Mixed-Signal · Verification</div>
   <div class="footer-links">
     <a href="mailto:shravanthiamunikoti@gmail.com">Email</a>
     <a href="https://www.linkedin.com/in/shravanthi-a-munikoti-84b0821a9" target="_blank">LinkedIn</a>
